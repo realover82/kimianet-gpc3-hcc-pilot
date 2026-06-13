@@ -1,0 +1,69 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+venv*/
+venv312/
+venv312_linux/
+tcga_lihc_download/venv_kimianet_cuda/
+
+# Large pathology / spatial transcriptomics data
+*.svs
+*.tif
+*.tiff
+*.ome.tif
+*.ome.tiff
+*.zarr/
+*.h5
+*.h5ad
+*.parquet
+*.feather
+
+# Downloaded TCGA / 10x raw data
+downloads/
+data/
+xenium_cancer/
+xenium_normal/
+Xenium_*/
+*_he_image*.csv
+*.rna_seq.augmented_star_gene_counts.tsv
+
+# Model weights and generated training artifacts
+*.pth
+*.pt
+*.ckpt
+*.onnx
+actual_wsi_training/
+KimiaNet_Weights/
+
+# Generated website assets from WSI
+site/assets/patches/
+site/assets/thumb_*.png
+site/assets/overlay_*.png
+
+# Heavy generated images / temporary outputs
+*.log
+tmp/
+temp/
+docker_install/
+

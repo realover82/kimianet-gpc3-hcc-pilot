@@ -1,0 +1,17 @@
+{
+  "project": "TCGA-LIHC",
+  "requested_cases": 10,
+  "selected_cases": 10,
+  "svs_candidates": 379,
+  "rna_candidates": 424,
+  "svs_size_filter_mb": [
+    20,
+    600
+  ],
+  "outputs": [
+    "tcga_lihc_10_svs_manifest.txt",
+    "tcga_lihc_10_augmented_star_counts_manifest.txt",
+    "tcga_lihc_10_combined_manifest.txt",
+    "tcga_lihc_10_case_matching.csv"
+  ]
+}

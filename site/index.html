@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCGA-LIHC GPC3 Pilot Dashboard</title>
+  <style>
+    :root {
+      --ink: #111;
+      --muted: #555;
+      --line: #d8dde6;
+      --soft: #f6f8fb;
+      --blue: #2f5597;
+      --red: #c0504d;
+      --teal: #4fbbb6;
+      --amber: #f5c542;
+      --ok: #4d7d35;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Arial, "Malgun Gothic", sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      border-top: 7px solid var(--blue);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 44px 24px;
+      background: #fff;
+    }
+    main { max-width: 1220px; margin: 0 auto; padding: 28px 34px 70px; }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0; }
+    h2 { margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 21px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    p { margin: 0 0 10px; }
+    .sub { color: var(--muted); max-width: 980px; }
+    .notice {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-left: 5px solid var(--amber);
+      background: #fff8dc;
+    }
+    .grid { display: grid; gap: 14px; }
+    .grid.cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid.two { grid-template-columns: 1fr 1fr; align-items: start; }
+    .card {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 16px;
+      min-width: 0;
+    }
+    .metric { font-size: 30px; font-weight: 700; color: var(--blue); line-height: 1.1; }
+    .label { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+      margin-right: 5px;
+      margin-bottom: 5px;
+    }
+    .pill.red { border-color: #e6b1ae; background: #fff0ef; color: #8d2d2a; }
+    .pill.blue { border-color: #b8c8e6; background: #eef4ff; color: #244579; }
+    .status {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      align-items: start;
+      margin: 12px 0;
+    }
+    .dot {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--ok);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .dot.pending { background: #999; }
+    .plot img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      background: #fff;
+      display: block;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 12px 0 16px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .controls select, .controls button {
+      width: 100%;
+      border: 1px solid #9da8b8;
+      background: #fff;
+      padding: 9px 10px;
+      font-size: 14px;
+    }
+    .controls button {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    input[type="range"] { width: 100%; }
+    .barwrap { border: 1px solid var(--line); background: #fff; padding: 14px; }
+    .barrow {
+      display: grid;
+      grid-template-columns: 110px 1fr 74px 92px;
+      gap: 10px;
+      align-items: center;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+    .track { height: 20px; background: #eef1f5; position: relative; border: 1px solid #e0e3e8; }
+    .fill { height: 100%; background: var(--teal); }
+    .barrow.high .fill { background: var(--red); }
+    .caseid { font-weight: 700; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #edf1f7; }
+    .small { color: var(--muted); font-size: 12px; }
+    .callout {
+      border: 1px solid #c9d6ea;
+      background: #f3f7ff;
+      padding: 15px 16px;
+    }
+    .workflow {
+      display: grid;
+      grid-template-columns: 320px 1fr 320px;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .slidebox {
+      min-height: 250px;
+      border: 1px solid var(--line);
+      background: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .slidebox img {
+      width: 100%;
+      height: 100%;
+      max-height: 330px;
+      object-fit: contain;
+      display: block;
+    }
+    .heatmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px;
+    }
+    .heatcell {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: #111;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stepbox {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px;
+      min-height: 122px;
+    }
+    .stepnum {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .patchpanel {
+      display: grid;
+      grid-template-columns: 340px 1fr 260px;
+      gap: 14px;
+      align-items: start;
+    }
+    .patchgrid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px;
+    }
+    .patchtile {
+      aspect-ratio: 1;
+      border: 1px solid #c8d0dc;
+      background: linear-gradient(135deg, #f7dce5, #f8eef1 52%, #ead2df);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: #333;
+      overflow: hidden;
+      position: relative;
+    }
+    .patchtile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .patchtile span {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      background: rgba(255,255,255,.88);
+      padding: 1px 4px;
+      font-weight: 700;
+    }
+    .curve {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px;
+    }
+    .epochrow {
+      display: grid;
+      grid-template-columns: 72px 1fr 72px;
+      gap: 10px;
+      align-items: center;
+      margin: 7px 0;
+      font-size: 13px;
+    }
+    .epochbar {
+      height: 16px;
+      background: #eef1f5;
+      border: 1px solid #e0e3e8;
+    }
+    .epochfill {
+      height: 100%;
+      background: var(--teal);
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .overlayimg {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      background: #fff;
+      display: block;
+    }
+    .codebox {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 10px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .resultline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 0;
+      font-size: 14px;
+    }
+    .resultline b { color: var(--blue); }
+    .metric.good { color: var(--ok); }
+    .metric.warntext { color: #9a6a00; }
+    .warn {
+      border: 1px solid #e4c46a;
+      background: #fff9e6;
+      padding: 15px 16px;
+    }
+    ol { margin: 8px 0 0 22px; padding: 0; }
+    li { margin: 6px 0; }
+    @media (max-width: 900px) {
+      header { padding: 24px; }
+      main { padding: 22px; }
+      .grid.cards, .grid.two, .controls, .workflow, .pipeline, .patchpanel, .split { grid-template-columns: 1fr; }
+      .barrow { grid-template-columns: 92px 1fr 62px; }
+      .barrow .group { grid-column: 2 / 4; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TCGA-LIHC 10-case GPC3 Pilot Dashboard</h1>
+    <p class="sub">
+      10x Xenium 단일 간암 슬라이드 분석을 보완하기 위해, TCGA-LIHC에서 WSI(SVS)와 RNA-seq GPC3 발현량이 매칭되는 10개 케이스를 확보하고 파일 수준 검증을 정리한 발표용 대시보드입니다.
+    </p>
+    <div class="notice">
+      <b>해석 기준:</b> 이 페이지는 실제 다운로드된 TCGA WSI/RNA 10개 pilot 자료 요약입니다. TCGA RNA-seq는 bulk 데이터이므로 위치별 GPC3 발현 지도나 Grad-CAM x GPC3 공간 상관은 직접 계산할 수 없습니다. 공간 상관 결과는 10x Xenium 슬라이드에서만 가능합니다.
+    </div>
+  </header>
+
+  <main>
+    <section class="grid cards">
+      <div class="card">
+        <div class="metric">10</div>
+        <div class="label">matched TCGA-LIHC cases</div>
+      </div>
+      <div class="card">
+        <div class="metric">10 + 10</div>
+        <div class="label">SVS WSI + RNA-seq TSV files</div>
+      </div>
+      <div class="card">
+        <div class="metric">12~1637</div>
+        <div class="label">GPC3 TPM range</div>
+      </div>
+      <div class="card">
+        <div class="metric">5 / 5</div>
+        <div class="label">median split high / low</div>
+      </div>
+    </section>
+
+    <h2>0. 이 사이트 활용 방법</h2>
+    <div class="callout">
+      <h3>실제 pilot 결과를 재생해서 보는 사이트</h3>
+      <p>
+        이 페이지는 브라우저에서 긴 CUDA 학습을 새로 시작하는 구조가 아니라, 이미 Windows native CUDA에서 실행한 KimiaNet 결과를 불러와
+        patch 분할, patch score, slide-level 결합 과정을 재생해서 확인하는 실습 화면입니다.
+      </p>
+      <p>
+        아래에서 SVS slide를 선택하고 <b>결과 확인</b>을 누르면, 실제 RNA TSV에서 추출한 GPC3 TPM, 실제 SVS에서 잘라낸 patch 이미지,
+        KimiaNet CUDA 기반 patch score, 그리고 patch score를 결합한 slide-level 예측 결과를 함께 볼 수 있습니다.
+      </p>
+      <p class="small">
+        새 epoch 수로 다시 학습하려면 웹 화면에서 즉시 처리하는 것이 아니라 Windows CUDA 실행 명령을 돌려야 합니다. 이 사이트는 내일 발표/실습에서 결과를 설명하기 위한 재현 화면으로 구성했습니다.
+      </p>
+    </div>
+
+    <h2>1. 현재까지 실제로 완료된 것</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="status">
+          <div class="dot">✓</div>
+          <div><b>GDC에서 TCGA-LIHC 프로젝트 필터링</b><br><span class="small">Diagnostic Slide(SVS)와 RNA-seq Gene Expression Quantification(TSV)을 case ID 기준으로 매칭했습니다.</span></div>
+        </div>
+        <div class="status">
+          <div class="dot">✓</div>
+          <div><b>10개 WSI + 10개 RNA 파일 다운로드</b><br><span class="small">서버 사양과 WSI 처리 부담을 고려해 작은 크기의 SVS부터 pilot 10개를 선택했습니다.</span></div>
+        </div>
+        <div class="status">
+          <div class="dot">✓</div>
+          <div><b>GPC3 TPM 파싱</b><br><span class="small">각 TSV에서 ENSG00000147257(GPC3)의 TPM 값을 추출했습니다.</span></div>
+        </div>
+        <div class="status">
+          <div class="dot">✓</div>
+          <div><b>KimiaNet CUDA patch feature 평가 완료</b><br><span class="small">Windows native CUDA에서 KimiaNet DenseNet121 feature를 추출하고 10-case leave-one-slide-out pilot 결과를 계산했습니다.</span></div>
+        </div>
+      </div>
+      <div class="callout">
+        <h3>요약</h3>
+        <p>
+          “기존 10x Xenium 분석은 공간적으로 정밀하지만 간암 슬라이드가 1개라는 한계가 있었습니다. 그래서 TCGA-LIHC에서 WSI와 RNA-seq가 동시에 존재하는 10개 케이스를 추가로 확보해, GPC3-high/low slide-level 분석으로 확장 가능한지 pilot set을 구성했습니다.”
+        </p>
+        <p>
+          “다만 TCGA는 공간전사체가 아니므로, 여기서는 위치별 Grad-CAM-GPC3 공간 상관이 아니라 WSI 전체 형태학 특징과 bulk GPC3 발현의 관계를 보는 다음 연구 단계로 정의했습니다.”
+        </p>
+      </div>
+    </div>
+
+    <h2>2. GPC3 발현 분포</h2>
+    <div class="grid two">
+      <div class="plot">
+        <img src="assets/tcga10_gpc3_tpm_bar.png" alt="TCGA 10 case GPC3 TPM bar plot">
+      </div>
+      <div class="plot">
+        <img src="assets/tcga10_size_vs_gpc3.png" alt="SVS file size versus GPC3 TPM plot">
+      </div>
+    </div>
+
+    <h2>3. Threshold를 바꿨을 때 high/low 라벨 변화</h2>
+    <div class="warn">
+      이 조작은 모델 성능 시뮬레이션이 아닙니다. RNA-seq GPC3 TPM 기준을 어디에 두느냐에 따라 학습 라벨 수가 어떻게 바뀌는지 확인하는 용도입니다.
+    </div>
+    <div class="controls">
+      <label for="threshold"><b>GPC3-high threshold</b>: <span id="thrText">584</span> TPM</label>
+      <input id="threshold" type="range" min="10" max="1650" step="10" value="584">
+    </div>
+    <div class="grid cards">
+      <div class="card">
+        <div class="metric" id="highCount">5</div>
+        <div class="label">GPC3-high cases</div>
+      </div>
+      <div class="card">
+        <div class="metric" id="lowCount">5</div>
+        <div class="label">GPC3-low cases</div>
+      </div>
+      <div class="card">
+        <div class="metric" id="medianText">584</div>
+        <div class="label">median TPM used in current pilot</div>
+      </div>
+      <div class="card">
+        <div class="metric">70.0%</div>
+        <div class="label">actual KimiaNet CUDA pilot accuracy</div>
+      </div>
+    </div>
+    <div class="barwrap" id="bars"></div>
+
+    <h2>4. 실제 WSI patch 기반 pilot 학습 결과</h2>
+    <div class="callout">
+      <h3>실제 실행 완료</h3>
+      <p>
+        TCGA-LIHC 10개 SVS에서 실제 tissue patch를 추출하고, patch feature를 slide-level로 pooling한 뒤 GPC3-high/low를 leave-one-slide-out 방식으로 평가했습니다.
+      </p>
+      <p class="small">
+        Windows native CUDA 환경에서 기존 KimiaNet DenseNet121 가중치를 로드하고, SVS patch별 1024차원 feature를 추출한 뒤 slide-level GPC3-high/low를 평가했습니다. 이 결과는 실제 KimiaNet CUDA feature 기반 결과입니다.
+      </p>
+    </div>
+    <div class="grid cards" id="actualMetricCards">
+      <div class="card"><div class="metric" id="actualAcc">-</div><div class="label">actual pilot accuracy</div></div>
+      <div class="card"><div class="metric" id="actualF1">-</div><div class="label">F1-score</div></div>
+      <div class="card"><div class="metric" id="actualRecall">-</div><div class="label">recall / sensitivity</div></div>
+      <div class="card"><div class="metric" id="actualCases">-</div><div class="label">cases × patches</div></div>
+    </div>
+    <table id="actualPredTable">
+      <thead>
+        <tr>
+          <th>Case</th>
+          <th>GPC3 TPM</th>
+          <th>Actual</th>
+          <th>Predicted</th>
+          <th>High score</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="6">실제 결과 파일을 불러오는 중입니다.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. WSI → patch 분할 → KimiaNet CUDA 예측 결과 확인</h2>
+    <div class="warn">
+      아래 영역은 실제 Windows CUDA KimiaNet 실행 결과 JSON을 case별로 조회합니다. 단, patch score map은 GPC3 위치 정답이 아니라 slide-level classifier가 각 patch를 GPC3-high 쪽으로 본 정도입니다.
+    </div>
+    <div class="controls">
+      <label for="caseSelect"><b>SVS slide 선택</b></label>
+      <select id="caseSelect"></select>
+      <span><b>실행 모델</b></span>
+      <span>KimiaNet DenseNet121 1024-dim feature + slide-level classifier</span>
+      <span><b>검증 방식</b></span>
+      <span>leave-one-slide-out, 10 cases, 16 patches/slide</span>
+      <span></span>
+      <button id="runBtn" type="button">결과 확인</button>
+    </div>
+    <div class="workflow">
+      <div class="card">
+        <h3>선택된 WSI와 patch 위치</h3>
+        <div class="slidebox"><img id="slideThumb" src="" alt="Selected TCGA WSI thumbnail"></div>
+        <p class="small" id="slideCaption"></p>
+      </div>
+      <div class="card">
+        <h3>실제 KimiaNet CUDA 예측 결과</h3>
+        <div id="predictionBox"></div>
+        <p class="small">
+          실제 분석에서는 SVS에서 patch를 추출하고 KimiaNet DenseNet-121 feature를 계산한 뒤 slide-level pooling으로 GPC3-high/low를 예측합니다.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Patch score map</h3>
+        <div class="heatmap" id="heatmap"></div>
+        <p class="small">
+          이 지도는 실제 patch score를 4x4 형태로 배치한 표시입니다. TCGA에는 위치별 GPC3 정답이 없으므로 Grad-CAM x GPC3 공간 상관으로 해석하면 안 됩니다.
+        </p>
+      </div>
+    </div>
+
+    <h2>6. OpenSlide patch 분할 → CUDA 학습 → slide-level 결합 과정</h2>
+    <div class="callout">
+      <h3>과정 해석</h3>
+      <p>
+        SVS WSI를 통째로 GPU에 넣는 것이 아니라, OpenSlide로 조직 영역 patch를 뽑고 각 patch를 KimiaNet DenseNet121에 넣어 feature를 계산합니다.
+        이후 patch별 feature나 score를 평균/최대/attention pooling으로 묶어 하나의 slide-level GPC3-high/low 예측으로 결합합니다.
+      </p>
+      <p class="small">
+        여기서 “다시 합친다”는 뜻은 patch 이미지를 원본 WSI로 이어 붙인다는 의미가 아니라, patch 단위 정보를 환자/슬라이드 단위 예측값으로 pooling한다는 의미입니다.
+      </p>
+    </div>
+    <div class="pipeline">
+      <div class="stepbox">
+        <div class="stepnum">1</div>
+        <h3>SVS WSI</h3>
+        <p class="small">TCGA diagnostic slide를 OpenSlide로 읽습니다.</p>
+      </div>
+      <div class="stepbox">
+        <div class="stepnum">2</div>
+        <h3>Tissue patch</h3>
+        <p class="small">배경을 제외하고 224px patch 16개를 pilot으로 추출했습니다.</p>
+      </div>
+      <div class="stepbox">
+        <div class="stepnum">3</div>
+        <h3>CUDA batch</h3>
+        <p class="small">patch 여러 장을 batch로 묶어 GPU에서 DenseNet121 feature를 계산합니다.</p>
+      </div>
+      <div class="stepbox">
+        <div class="stepnum">4</div>
+        <h3>Pooling</h3>
+        <p class="small">patch feature/score를 slide-level 값으로 결합합니다.</p>
+      </div>
+      <div class="stepbox">
+        <div class="stepnum">5</div>
+        <h3>GPC3 label</h3>
+        <p class="small">bulk RNA-seq TPM 기준 high/low와 비교합니다.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label for="epochSlider"><b>Epoch 수</b>: <span id="epochText">5</span></label>
+      <input id="epochSlider" type="range" min="1" max="50" step="1" value="5">
+      <span><b>CUDA 사용</b></span>
+      <span>Windows native CUDA, PyTorch 2.5.1+cu121, NVIDIA GTX 960에서 실행</span>
+      <span><b>Patch / slide</b></span>
+      <span>현재 pilot 결과: 16 patches/slide, 10 slides, leave-one-slide-out 평가</span>
+    </div>
+    <div class="patchpanel">
+      <div class="card">
+        <h3>OpenSlide 실제 patch 이미지</h3>
+        <div class="patchgrid" id="patchGrid"></div>
+        <p class="small">각 칸은 WSI에서 추출된 tissue patch를 의미합니다. 실제 분석에서는 배경 patch를 제외합니다.</p>
+      </div>
+      <div class="card">
+        <h3>Epoch별 학습 진행 표시</h3>
+        <div class="curve" id="epochCurve"></div>
+        <p class="small">
+          실제 생성된 PTH는 5 epoch로 학습했습니다. 슬라이더는 epoch를 늘렸을 때 어떤 식으로 반복 학습되는지 발표에서 설명하기 위한 표시입니다.
+        </p>
+      </div>
+      <div class="card">
+        <h3>RNA label + patch 결합 결과</h3>
+        <div id="poolingBox"></div>
+        <p class="small">patch별 판단을 pooling해서 최종 slide-level GPC3-high/low 예측값으로 만듭니다.</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>실제 입력 RNA/CSV 정보</h3>
+        <div id="rnaBox"></div>
+      </div>
+      <div class="card">
+        <h3>선택 epoch로 새 학습할 때 실행 명령</h3>
+        <div class="codebox" id="trainCommand"></div>
+        <p class="small">
+          새로 실행하면 시간이 걸리고 GPU/디스크 부하가 생깁니다. 현재 화면의 성능값은 이미 완료된 5 epoch pilot 결과입니다.
+        </p>
+      </div>
+    </div>
+
+    <h2>7. 10개 매칭 데이터</h2>
+    <table id="caseTable">
+      <thead>
+        <tr>
+          <th>Case</th>
+          <th>GPC3 TPM</th>
+          <th>Median label</th>
+          <th>SVS file size</th>
+          <th>RNA file</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>8. 기존 10x 결과와 TCGA pilot의 차이</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>10x Xenium 단일 슬라이드</h3>
+        <p><span class="pill red">공간전사체</span><span class="pill">간암 1 slide</span></p>
+        <p>Grad-CAM x GPC3 공간 상관: Pearson r = -0.5836, p = 0.0087.</p>
+        <p>장점은 위치별 RNA 발현과 AI attention을 직접 비교할 수 있다는 점입니다. 한계는 표본 수가 1개라 일반화가 어렵다는 점입니다.</p>
+      </div>
+      <div class="card">
+        <h3>TCGA-LIHC 10-case pilot</h3>
+        <p><span class="pill blue">bulk RNA-seq</span><span class="pill">WSI 10 cases</span></p>
+        <p>GPC3 TPM 기준으로 slide-level high/low 라벨을 만들 수 있습니다.</p>
+        <p>장점은 환자 수 확장이 가능하다는 점입니다. 한계는 위치별 GPC3 지도와 공간 상관을 계산할 수 없다는 점입니다.</p>
+      </div>
+    </div>
+
+    <h2>9. 다음 분석 계획</h2>
+    <div class="card">
+      <ol>
+        <li>SVS에서 tissue region을 찾고 일정 크기의 patch를 추출합니다.</li>
+        <li>각 patch에서 KimiaNet DenseNet-121 feature를 계산합니다.</li>
+        <li>Patch feature를 slide-level로 pooling하여 환자 단위 feature를 만듭니다.</li>
+        <li>RNA-seq GPC3 TPM을 median 또는 상위 분위수 기준으로 high/low 라벨링합니다.</li>
+        <li>10개 pilot에서 코드가 안정적으로 동작하는지 확인한 뒤, 100개 이상으로 확장합니다.</li>
+        <li>성능은 accuracy 하나가 아니라 AUROC, F1, sensitivity, specificity로 보고합니다.</li>
+      </ol>
+    </div>
+    <h2>10. DenseNet121 fine-tuning PTH 생성</h2>
+    <div class="callout">
+      <h3>실행 파일</h3>
+      <p>
+        브라우저 보안상 웹페이지에서 Windows 배치파일을 직접 실행하는 버튼은 제공할 수 없습니다. 대신 아래 파일을 Windows CMD에서 실행하면 KimiaNet classifier head를 GPC3-high/low로 fine-tuning하고 새 PTH를 저장합니다.
+      </p>
+      <p><b>D:\ai_study_2\260326\tcga_lihc_download\windows_run_kimianet_finetune_pth.bat</b></p>
+      <p>생성 완료 파일:</p>
+      <p><b>D:\ai_study_2\260326\tcga_lihc_download\actual_wsi_training\tcga_gpc3_kimianet_finetuned.pth</b></p>
+      <p class="small">
+        이 fine-tuning은 TCGA bulk RNA-seq 라벨을 patch에 부여하는 weak supervision입니다. 10개 슬라이드라 과적합 가능성이 커서 발표에서는 pilot/실험용 모델로 표현해야 합니다.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const cases = [
+      {id:"TCGA-FV-A4ZQ", tpm:1637.1811, size:222.41, group:"GPC3-high", rna:"6452215d...counts.tsv"},
+      {id:"TCGA-GJ-A6C0", tpm:1566.9519, size:208.09, group:"GPC3-high", rna:"8eb5e0dc...counts.tsv"},
+      {id:"TCGA-2V-A95S", tpm:1370.0519, size:207.29, group:"GPC3-high", rna:"f96109b6...counts.tsv"},
+      {id:"TCGA-DD-AADP", tpm:1169.8934, size:244.02, group:"GPC3-high", rna:"24b00ac1...counts.tsv"},
+      {id:"TCGA-FV-A495", tpm:643.4926, size:147.85, group:"GPC3-high", rna:"d3a93bb2...counts.tsv"},
+      {id:"TCGA-DD-AAEA", tpm:524.8024, size:252.76, group:"GPC3-low", rna:"c4a1b18b...counts.tsv"},
+      {id:"TCGA-DD-AADL", tpm:424.2030, size:245.14, group:"GPC3-low", rna:"ad4c870b...counts.tsv"},
+      {id:"TCGA-DD-AAEH", tpm:110.9555, size:195.90, group:"GPC3-low", rna:"6c8ba378...counts.tsv"},
+      {id:"TCGA-MR-A520", tpm:60.5668, size:79.77, group:"GPC3-low", rna:"cfa0d88b...counts.tsv"},
+      {id:"TCGA-FV-A2QR", tpm:12.0421, size:113.40, group:"GPC3-low", rna:"cfa3467d...counts.tsv"}
+    ];
+    const maxTpm = Math.max(...cases.map(d => d.tpm));
+    const median = 584;
+    const threshold = document.getElementById("threshold");
+    const thrText = document.getElementById("thrText");
+    const highCount = document.getElementById("highCount");
+    const lowCount = document.getElementById("lowCount");
+    const bars = document.getElementById("bars");
+    const tbody = document.querySelector("#caseTable tbody");
+    const caseSelect = document.getElementById("caseSelect");
+    const predictionBox = document.getElementById("predictionBox");
+    const heatmap = document.getElementById("heatmap");
+    const slideCaption = document.getElementById("slideCaption");
+    const slideThumb = document.getElementById("slideThumb");
+    const actualPredTable = document.querySelector("#actualPredTable tbody");
+    const epochSlider = document.getElementById("epochSlider");
+    const epochText = document.getElementById("epochText");
+    const patchGrid = document.getElementById("patchGrid");
+    const epochCurve = document.getElementById("epochCurve");
+    const poolingBox = document.getElementById("poolingBox");
+    const rnaBox = document.getElementById("rnaBox");
+    const trainCommand = document.getElementById("trainCommand");
+    let actualResults = null;
+    let integratedData = null;
+    document.getElementById("medianText").textContent = median;
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function seededValue(seed) {
+      const x = Math.sin(seed * 12.9898) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    function getSelectedCase() {
+      return cases.find(d => d.id === caseSelect.value) || cases[0];
+    }
+
+    function getIntegratedCase(caseId) {
+      return integratedData?.cases?.find(d => d.case_id === caseId) || null;
+    }
+
+    function renderWorkflow() {
+      const item = getSelectedCase();
+      const rich = getIntegratedCase(item.id);
+      const predRow = actualResults?.predictions?.find(d => d.case_id === item.id);
+      const patchRows = rich?.patches || actualResults?.patch_maps?.[item.id] || [];
+      const pred = predRow ? predRow.predicted : "결과 로딩 중";
+      const score = predRow ? Number(predRow.prob_high) : 0;
+      const match = predRow ? (predRow.correct ? "일치" : "불일치") : "-";
+      slideThumb.src = rich?.overlay || `assets/thumb_${item.id}.png`;
+      slideCaption.textContent = `${item.id} / SVS ${item.size.toFixed(1)} MB / bulk GPC3 TPM ${item.tpm.toFixed(2)} / patch 위치와 high-score 표시`;
+      predictionBox.innerHTML = `
+        <div class="resultline"><span>선택 case</span><b>${item.id}</b></div>
+        <div class="resultline"><span>bulk RNA-seq GPC3 TPM</span><b>${item.tpm.toFixed(2)}</b></div>
+        <div class="resultline"><span>실제 slide-level label</span><b>${item.group}</b></div>
+        <div class="resultline"><span>KimiaNet CUDA 예측</span><b>${pred}</b></div>
+        <div class="resultline"><span>GPC3-high score</span><b>${predRow ? score.toFixed(3) : "-"}</b></div>
+        <div class="resultline"><span>라벨 비교</span><b>${match}</b></div>
+      `;
+      const values = patchRows.length ? patchRows.map(d => Number(d.score || 0)) : Array.from({length: 16}, () => score);
+      heatmap.innerHTML = values.map(v0 => {
+        const v = clamp(v0, 0, 1);
+        const color = `rgb(255, ${Math.round(245 - v * 165)}, ${Math.round(210 - v * 185)})`;
+        return `<div class="heatcell" style="background:${color}">${v.toFixed(2)}</div>`;
+      }).join("");
+      renderTrainingFlow();
+    }
+
+    function pct(v) {
+      return `${(v * 100).toFixed(1)}%`;
+    }
+
+    async function loadActualResults() {
+      try {
+        const res = await fetch("assets/tcga_gpc3_wsi_actual_results.json", {cache: "no-store"});
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        actualResults = data;
+        document.getElementById("actualAcc").textContent = pct(data.metrics.accuracy);
+        document.getElementById("actualF1").textContent = pct(data.metrics.f1);
+        document.getElementById("actualRecall").textContent = pct(data.metrics.recall);
+        document.getElementById("actualCases").textContent = `${data.n_cases} × ${data.n_patches_per_slide}`;
+        actualPredTable.innerHTML = data.predictions.map(d => {
+          const ok = d.correct ? "일치" : "불일치";
+          const mark = d.correct ? "✓" : "×";
+          return `<tr>
+            <td><b>${d.case_id}</b></td>
+            <td>${Number(d.gpc3_tpm).toFixed(2)}</td>
+            <td>${d.actual}</td>
+            <td>${d.predicted}</td>
+            <td>${Number(d.prob_high).toFixed(3)}</td>
+            <td>${mark} ${ok}</td>
+          </tr>`;
+        }).join("");
+        renderWorkflow();
+      } catch (err) {
+        actualPredTable.innerHTML = `<tr><td colspan="6">실제 결과 파일을 불러오지 못했습니다: ${err}</td></tr>`;
+      }
+    }
+
+    async function loadIntegratedData() {
+      try {
+        const res = await fetch("assets/tcga_site_integrated_data.json", {cache: "no-store"});
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        integratedData = await res.json();
+        actualResults = integratedData.actual_results || actualResults;
+        const summary = integratedData.finetune_summary;
+        if (summary?.epochs) {
+          epochSlider.value = summary.epochs;
+          epochText.textContent = summary.epochs;
+        }
+        renderActualTableFromIntegrated();
+        renderWorkflow();
+      } catch (err) {
+        console.warn("integrated data load failed", err);
+      }
+    }
+
+    function renderActualTableFromIntegrated() {
+      if (!actualResults?.predictions) return;
+      document.getElementById("actualAcc").textContent = pct(actualResults.metrics.accuracy);
+      document.getElementById("actualF1").textContent = pct(actualResults.metrics.f1);
+      document.getElementById("actualRecall").textContent = pct(actualResults.metrics.recall);
+      document.getElementById("actualCases").textContent = `${actualResults.n_cases} × ${actualResults.n_patches_per_slide}`;
+      actualPredTable.innerHTML = actualResults.predictions.map(d => {
+        const ok = d.correct ? "일치" : "불일치";
+        const mark = d.correct ? "✓" : "×";
+        return `<tr>
+          <td><b>${d.case_id}</b></td>
+          <td>${Number(d.gpc3_tpm).toFixed(2)}</td>
+          <td>${d.actual}</td>
+          <td>${d.predicted}</td>
+          <td>${Number(d.prob_high).toFixed(3)}</td>
+          <td>${mark} ${ok}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function render() {
+      const thr = Number(threshold.value);
+      thrText.textContent = thr.toLocaleString();
+      const high = cases.filter(d => d.tpm >= thr).length;
+      highCount.textContent = high;
+      lowCount.textContent = cases.length - high;
+      bars.innerHTML = cases.map(d => {
+        const current = d.tpm >= thr ? "GPC3-high" : "GPC3-low";
+        const width = Math.max(1, d.tpm / maxTpm * 100);
+        const klass = current === "GPC3-high" ? "barrow high" : "barrow";
+        return `<div class="${klass}">
+          <div class="caseid">${d.id.replace("TCGA-", "")}</div>
+          <div class="track"><div class="fill" style="width:${width}%"></div></div>
+          <div>${d.tpm.toFixed(1)}</div>
+          <div class="group">${current}</div>
+        </div>`;
+      }).join("");
+      tbody.innerHTML = cases.map(d => `<tr>
+        <td><b>${d.id}</b></td>
+        <td>${d.tpm.toFixed(4)}</td>
+        <td>${d.group}</td>
+        <td>${d.size.toFixed(1)} MB</td>
+        <td>${d.rna}</td>
+      </tr>`).join("");
+      renderWorkflow();
+    }
+
+    function renderTrainingFlow() {
+      const epochs = Number(epochSlider.value);
+      const item = getSelectedCase();
+      const rich = getIntegratedCase(item.id);
+      const predRow = actualResults?.predictions?.find(d => d.case_id === item.id);
+      const patchRows = rich?.patches || actualResults?.patch_maps?.[item.id] || [];
+      const values = patchRows.length ? patchRows.map(d => Number(d.score || 0)) : Array.from({length: 16}, (_, i) => seededValue(i + 3));
+      const avg = values.reduce((a, b) => a + b, 0) / values.length;
+      epochText.textContent = epochs;
+      patchGrid.innerHTML = values.map((v0, i) => {
+        const v = clamp(v0, 0, 1);
+        const border = v >= 0.5 ? "#c0504d" : "#4fbbb6";
+        const img = patchRows[i]?.image ? `<img src="${patchRows[i].image}" alt="patch ${i + 1}">` : "";
+        return `<div class="patchtile" style="border-color:${border}">${img}<span>P${String(i + 1).padStart(2, "0")} ${v.toFixed(2)}</span></div>`;
+      }).join("");
+      const history = integratedData?.finetune_summary?.history || [];
+      const rows = Array.from({length: Math.min(epochs, 12)}, (_, i) => {
+        const ep = i + 1;
+        const actual = history.find(d => Number(d.epoch) === ep);
+        const shown = actual ? Number(actual.patch_accuracy) : null;
+        const estimatedAcc = shown ?? clamp((history.at(-1)?.patch_accuracy || 0.78) + (ep - history.length) * 0.005, 0.50, 0.90);
+        const label = actual ? "실제" : "새 학습 필요";
+        return `<div class="epochrow">
+          <span>epoch ${ep}<br><small>${label}</small></span>
+          <div class="epochbar"><div class="epochfill" style="width:${(estimatedAcc * 100).toFixed(1)}%"></div></div>
+          <b>${(estimatedAcc * 100).toFixed(1)}%</b>
+        </div>`;
+      }).join("");
+      const more = epochs > 12 ? `<p class="small">... ${epochs - 12}개 epoch 반복은 생략 표시</p>` : "";
+      epochCurve.innerHTML = rows + more;
+      poolingBox.innerHTML = `
+        <div class="resultline"><span>patch 수</span><b>${values.length}</b></div>
+        <div class="resultline"><span>결합 방식</span><b>patch feature mean/std/max/min pooling</b></div>
+        <div class="resultline"><span>평균 high score</span><b>${avg.toFixed(3)}</b></div>
+        <div class="resultline"><span>최종 예측</span><b>${predRow ? predRow.predicted : (avg >= 0.5 ? "GPC3-high" : "GPC3-low")}</b></div>
+        <div class="resultline"><span>실제 라벨</span><b>${item.group}</b></div>
+        <div class="resultline"><span>실행 장치</span><b>CUDA GPU</b></div>
+      `;
+      if (rich) {
+        rnaBox.innerHTML = `
+          <div class="resultline"><span>Case</span><b>${rich.case_id}</b></div>
+          <div class="resultline"><span>RNA TSV</span><b>${rich.rna_file}</b></div>
+          <div class="resultline"><span>Gene</span><b>${rich.gene_name} / ${rich.gene_id}</b></div>
+          <div class="resultline"><span>GPC3 TPM</span><b>${Number(rich.tpm).toFixed(4)}</b></div>
+          <div class="resultline"><span>Raw count</span><b>${Number(rich.unstranded_count).toLocaleString()}</b></div>
+          <div class="resultline"><span>Median label</span><b>${rich.label}</b></div>
+          <div class="resultline"><span>SVS</span><b>${rich.svs_file}</b></div>
+        `;
+      }
+      trainCommand.textContent = [
+        "cd /d D:\\ai_study_2\\260326\\tcga_lihc_download",
+        "call venv_kimianet_cuda\\Scripts\\activate.bat",
+        `python train_tcga_gpc3_kimianet_finetune_windows.py --n-patches 16 --batch-size 4 --epochs ${epochs}`,
+        "",
+        "생성 파일:",
+        "D:\\ai_study_2\\260326\\tcga_lihc_download\\actual_wsi_training\\tcga_gpc3_kimianet_finetuned.pth"
+      ].join("\\n");
+    }
+
+    caseSelect.innerHTML = cases.map(d => `<option value="${d.id}">${d.id} (${d.tpm.toFixed(1)} TPM, ${d.group})</option>`).join("");
+    threshold.addEventListener("input", render);
+    caseSelect.addEventListener("change", renderWorkflow);
+    epochSlider.addEventListener("input", renderTrainingFlow);
+    document.getElementById("runBtn").addEventListener("click", renderWorkflow);
+    render();
+    loadIntegratedData();
+    loadActualResults();
+  </script>
+</body>
+</html>

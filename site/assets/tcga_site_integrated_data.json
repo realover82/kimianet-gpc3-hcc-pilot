@@ -1,0 +1,2320 @@
+{
+  "note": "TCGA RNA-seq is bulk RNA. GPC3 TPM is slide-level, not patch-coordinate expression.",
+  "actual_results": {
+    "analysis_type": "windows_native_cuda_kimianet_patch_slide_level_training",
+    "feature_mode_used": "KimiaNet DenseNet121 1024-dim features",
+    "device": "cuda",
+    "cuda_available": true,
+    "n_cases": 10,
+    "n_patches_per_slide": 16,
+    "patch_size": 224,
+    "target_downsample": 16.0,
+    "metrics": {
+      "accuracy": 0.7,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666666,
+      "auroc": 0.56,
+      "confusion_matrix": {
+        "tp": 3,
+        "fn": 2,
+        "fp": 1,
+        "tn": 4
+      }
+    },
+    "predictions": [
+      {
+        "case_id": "TCGA-FV-A4ZQ",
+        "gpc3_tpm": 1637.1811,
+        "actual": "GPC3-high",
+        "predicted": "GPC3-high",
+        "prob_high": 0.9817435933895445,
+        "correct": true,
+        "svs_file": "TCGA-FV-A4ZQ-01Z-00-DX1.B77F6D70-5490-4EEE-8838-8654B9928918.svs"
+      },
+      {
+        "case_id": "TCGA-GJ-A6C0",
+        "gpc3_tpm": 1566.9519,
+        "actual": "GPC3-high",
+        "predicted": "GPC3-low",
+        "prob_high": 0.016916003424550758,
+        "correct": false,
+        "svs_file": "TCGA-GJ-A6C0-01Z-00-DX1.325975E0-8CCF-42D7-8564-8AC5CED629A8.svs"
+      },
+      {
+        "case_id": "TCGA-2V-A95S",
+        "gpc3_tpm": 1370.0519,
+        "actual": "GPC3-high",
+        "predicted": "GPC3-low",
+        "prob_high": 0.00010723100193641647,
+        "correct": false,
+        "svs_file": "TCGA-2V-A95S-01Z-00-DX1.9DFA6FC7-87A6-4C14-9A39-E3F12B01C4D4.svs"
+      },
+      {
+        "case_id": "TCGA-DD-AADP",
+        "gpc3_tpm": 1169.8934,
+        "actual": "GPC3-high",
+        "predicted": "GPC3-high",
+        "prob_high": 0.6574224178307329,
+        "correct": true,
+        "svs_file": "TCGA-DD-AADP-01Z-00-DX1.D15DCDF5-7D22-4ED9-ACE2-A6CB9541C9B6.svs"
+      },
+      {
+        "case_id": "TCGA-FV-A495",
+        "gpc3_tpm": 643.4926,
+        "actual": "GPC3-high",
+        "predicted": "GPC3-high",
+        "prob_high": 0.5466758831812738,
+        "correct": true,
+        "svs_file": "TCGA-FV-A495-01Z-00-DX1.DB7B5B88-DEAC-4422-A351-9A33FB64F66D.svs"
+      },
+      {
+        "case_id": "TCGA-DD-AAEA",
+        "gpc3_tpm": 524.8024,
+        "actual": "GPC3-low",
+        "predicted": "GPC3-low",
+        "prob_high": 0.08915766795113086,
+        "correct": true,
+        "svs_file": "TCGA-DD-AAEA-01Z-00-DX1.FEE3F0DC-297E-405A-913F-899ADFC5B899.svs"
+      },
+      {
+        "case_id": "TCGA-DD-AADL",
+        "gpc3_tpm": 424.203,
+        "actual": "GPC3-low",
+        "predicted": "GPC3-low",
+        "prob_high": 0.019420867940406688,
+        "correct": true,
+        "svs_file": "TCGA-DD-AADL-01Z-00-DX1.D688D1A6-418A-41A4-83A8-FDA0CAC26F7E.svs"
+      },
+      {
+        "case_id": "TCGA-DD-AAEH",
+        "gpc3_tpm": 110.9555,
+        "actual": "GPC3-low",
+        "predicted": "GPC3-low",
+        "prob_high": 0.3063238973180196,
+        "correct": true,
+        "svs_file": "TCGA-DD-AAEH-01Z-00-DX1.588C7665-65A3-43CF-B6AF-C78134667F81.svs"
+      },
+      {
+        "case_id": "TCGA-MR-A520",
+        "gpc3_tpm": 60.5668,
+        "actual": "GPC3-low",
+        "predicted": "GPC3-low",
+        "prob_high": 0.003869607042382471,
+        "correct": true,
+        "svs_file": "TCGA-MR-A520-01Z-00-DX1.2F323BAC-56C9-4A0C-9C1B-2B4F776056B4.svs"
+      },
+      {
+        "case_id": "TCGA-FV-A2QR",
+        "gpc3_tpm": 12.0421,
+        "actual": "GPC3-low",
+        "predicted": "GPC3-high",
+        "prob_high": 0.9723357916836843,
+        "correct": false,
+        "svs_file": "TCGA-FV-A2QR-01Z-00-DX1.2A2C52AC-8A5F-4E8E-95FE-C653D424FC21.svs"
+      }
+    ],
+    "patch_maps": {
+      "TCGA-FV-A4ZQ": [
+        {
+          "x_level": 1344,
+          "y_level": 1568,
+          "score": 0.020473898213769822
+        },
+        {
+          "x_level": 1344,
+          "y_level": 896,
+          "score": 0.03635623997031115
+        },
+        {
+          "x_level": 1568,
+          "y_level": 672,
+          "score": 0.4384845392655953
+        },
+        {
+          "x_level": 2016,
+          "y_level": 896,
+          "score": 0.9961820173931175
+        },
+        {
+          "x_level": 2240,
+          "y_level": 1344,
+          "score": 0.9999999999570857
+        },
+        {
+          "x_level": 2016,
+          "y_level": 1568,
+          "score": 0.9991761580981271
+        },
+        {
+          "x_level": 672,
+          "y_level": 448,
+          "score": 1.0
+        },
+        {
+          "x_level": 224,
+          "y_level": 1344,
+          "score": 0.46475295429792135
+        },
+        {
+          "x_level": 2016,
+          "y_level": 1344,
+          "score": 0.14948568063923792
+        },
+        {
+          "x_level": 1344,
+          "y_level": 1120,
+          "score": 0.9999999579864822
+        },
+        {
+          "x_level": 896,
+          "y_level": 1792,
+          "score": 0.0014171990104142466
+        },
+        {
+          "x_level": 896,
+          "y_level": 1344,
+          "score": 0.9692863839044805
+        },
+        {
+          "x_level": 1120,
+          "y_level": 448,
+          "score": 0.9851158754201585
+        },
+        {
+          "x_level": 448,
+          "y_level": 1792,
+          "score": 0.9870154266097018
+        },
+        {
+          "x_level": 1120,
+          "y_level": 2016,
+          "score": 0.9993219642118182
+        },
+        {
+          "x_level": 672,
+          "y_level": 1792,
+          "score": 0.4780609176095884
+        }
+      ],
+      "TCGA-GJ-A6C0": [
+        {
+          "x_level": 448,
+          "y_level": 224,
+          "score": 0.9999999999999976
+        },
+        {
+          "x_level": 448,
+          "y_level": 0,
+          "score": 1.0
+        },
+        {
+          "x_level": 224,
+          "y_level": 896,
+          "score": 0.9999999999999922
+        },
+        {
+          "x_level": 1568,
+          "y_level": 896,
+          "score": 1.0
+        },
+        {
+          "x_level": 896,
+          "y_level": 0,
+          "score": 0.9999999593991581
+        },
+        {
+          "x_level": 1344,
+          "y_level": 448,
+          "score": 0.999999999656892
+        },
+        {
+          "x_level": 1120,
+          "y_level": 896,
+          "score": 0.9999999999999922
+        },
+        {
+          "x_level": 1568,
+          "y_level": 448,
+          "score": 0.9999999999999982
+        },
+        {
+          "x_level": 448,
+          "y_level": 448,
+          "score": 0.9999994892701679
+        },
+        {
+          "x_level": 448,
+          "y_level": 672,
+          "score": 1.0
+        },
+        {
+          "x_level": 1344,
+          "y_level": 1568,
+          "score": 0.9960297373876035
+        },
+        {
+          "x_level": 1120,
+          "y_level": 1792,
+          "score": 1.0
+        },
+        {
+          "x_level": 448,
+          "y_level": 896,
+          "score": 1.0
+        },
+        {
+          "x_level": 1344,
+          "y_level": 1344,
+          "score": 0.017783256102132973
+        },
+        {
+          "x_level": 1120,
+          "y_level": 672,
+          "score": 1.0
+        },
+        {
+          "x_level": 672,
+          "y_level": 448,
+          "score": 0.9999999993457966
+        }
+      ],
+      "TCGA-2V-A95S": [
+        {
+          "x_level": 896,
+          "y_level": 448,
+          "score": 1.0
+        },
+        {
+          "x_level": 1792,
+          "y_level": 1568,
+          "score": 0.999999955001996
+        },
+        {
+          "x_level": 896,
+          "y_level": 2464,
+          "score": 0.9999999999262454
+        },
+        {
+          "x_level": 1120,
+          "y_level": 2240,
+          "score": 0.2790905782797553
+        },
+        {
+          "x_level": 1792,
+          "y_level": 1344,
+          "score": 0.9999999999980025
+        },
+        {
+          "x_level": 1120,
+          "y_level": 1568,
+          "score": 1.0
+        },
+        {
+          "x_level": 1120,
+          "y_level": 2016,
+          "score": 0.9999999993600657
+        },
+        {
+          "x_level": 1344,
+          "y_level": 1344,
+          "score": 1.0
+        },
+        {
+          "x_level": 896,
+          "y_level": 224,
+          "score": 1.0
+        },
+        {
+          "x_level": 2016,
+          "y_level": 1344,
+          "score": 1.0
+        },
+        {
+          "x_level": 1120,
+          "y_level": 2464,
+          "score": 1.0
+        },
+        {
+          "x_level": 1568,
+          "y_level": 1568,
+          "score": 0.999999999980896
+        },
+        {
+          "x_level": 896,
+          "y_level": 2240,
+          "score": 0.9999999999999987
+        },
+        {
+          "x_level": 672,
+          "y_level": 672,
+          "score": 0.9999996077630724
+        },
+        {
+          "x_level": 1568,
+          "y_level": 1792,
+          "score": 0.9999965624459728
+        },
+        {
+          "x_level": 1120,
+          "y_level": 1792,
+          "score": 0.9999999999999485
+        }
+      ],
+      "TCGA-DD-AADP": [
+        {
+          "x_level": 1568,
+          "y_level": 448,
+          "score": 0.9999999979390923
+        },
+        {
+          "x_level": 1792,
+          "y_level": 1344,
+          "score": 0.9997624456906844
+        },
+        {
+          "x_level": 2464,
+          "y_level": 896,
+          "score": 1.0
+        },
+        {
+          "x_level": 1344,
+          "y_level": 672,
+          "score": 0.9999999998643541
+        },
+        {
+          "x_level": 672,
+          "y_level": 896,
+          "score": 0.9999999999998146
+        },
+        {
+          "x_level": 896,
+          "y_level": 672,
+          "score": 0.00026597506094699956
+        },
+        {
+          "x_level": 1344,
+          "y_level": 1568,
+          "score": 0.7899650323489499
+        },
+        {
+          "x_level": 896,
+          "y_level": 1120,
+          "score": 4.46413664806555e-08
+        },
+        {
+          "x_level": 2016,
+          "y_level": 1344,
+          "score": 1.0
+        },
+        {
+          "x_level": 1792,
+          "y_level": 448,
+          "score": 0.8114169677875238
+        },
+        {
+          "x_level": 1344,
+          "y_level": 224,
+          "score": 1.0
+        },
+        {
+          "x_level": 2240,
+          "y_level": 672,
+          "score": 0.00011205503367196816
+        },
+        {
+          "x_level": 672,
+          "y_level": 1344,
+          "score": 0.9878110740283423
+        },
+        {
+          "x_level": 896,
+          "y_level": 448,
+          "score": 0.9999999982711885
+        },
+        {
+          "x_level": 448,
+          "y_level": 1568,
+          "score": 0.9999999976965881
+        },
+        {
+          "x_level": 896,
+          "y_level": 1792,
+          "score": 0.99999999999747
+        }
+      ],
+      "TCGA-FV-A495": [
+        {
+          "x_level": 448,
+          "y_level": 224,
+          "score": 0.9999998244849743
+        },
+        {
+          "x_level": 1792,
+          "y_level": 224,
+          "score": 0.9999999683723207
+        },
+        {
+          "x_level": 2240,
+          "y_level": 224,
+          "score": 1.0
+        },
+        {
+          "x_level": 1792,
+          "y_level": 672,
+          "score": 0.9956514035620911
+        },
+        {
+          "x_level": 2464,
+          "y_level": 448,
+          "score": 0.9902800764360525
+        },
+        {
+          "x_level": 2240,
+          "y_level": 672,
+          "score": 0.9999985040017232
+        },
+        {
+          "x_level": 1568,
+          "y_level": 672,
+          "score": 0.13123021610997024
+        },
+        {
+          "x_level": 2464,
+          "y_level": 1120,
+          "score": 0.9971612490283176
+        },
+        {
+          "x_level": 1792,
+          "y_level": 896,
+          "score": 0.9999999999999996
+        },
+        {
+          "x_level": 1568,
+          "y_level": 896,
+          "score": 0.9999989768261923
+        },
+        {
+          "x_level": 2912,
+          "y_level": 1120,
+          "score": 0.9999999993931208
+        },
+        {
+          "x_level": 896,
+          "y_level": 0,
+          "score": 0.9999999999999998
+        },
+        {
+          "x_level": 1344,
+          "y_level": 448,
+          "score": 0.999931092582585
+        },
+        {
+          "x_level": 1344,
+          "y_level": 224,
+          "score": 0.2401064331465421
+        },
+        {
+          "x_level": 2464,
+          "y_level": 896,
+          "score": 0.9957774730244793
+        },
+        {
+          "x_level": 2240,
+          "y_level": 896,
+          "score": 0.15381487838506383
+        }
+      ],
+      "TCGA-DD-AAEA": [
+        {
+          "x_level": 224,
+          "y_level": 1344,
+          "score": 0.0002253070156721346
+        },
+        {
+          "x_level": 448,
+          "y_level": 1568,
+          "score": 1.8843127107055986e-05
+        },
+        {
+          "x_level": 448,
+          "y_level": 672,
+          "score": 1.0
+        },
+        {
+          "x_level": 224,
+          "y_level": 1792,
+          "score": 0.0003131254068173069
+        },
+        {
+          "x_level": 3136,
+          "y_level": 448,
+          "score": 0.0005903882230868388
+        },
+        {
+          "x_level": 448,
+          "y_level": 1120,
+          "score": 0.012826778052310217
+        },
+        {
+          "x_level": 672,
+          "y_level": 2016,
+          "score": 0.00027650634264784904
+        },
+        {
+          "x_level": 672,
+          "y_level": 672,
+          "score": 0.9990627725074108
+        },
+        {
+          "x_level": 672,
+          "y_level": 2240,
+          "score": 0.9999999244693286
+        },
+        {
+          "x_level": 224,
+          "y_level": 2016,
+          "score": 1.0
+        },
+        {
+          "x_level": 3808,
+          "y_level": 1568,
+          "score": 0.9962915431353365
+        },
+        {
+          "x_level": 3360,
+          "y_level": 448,
+          "score": 3.207352179680644e-05
+        },
+        {
+          "x_level": 672,
+          "y_level": 1568,
+          "score": 0.9846813856271124
+        },
+        {
+          "x_level": 448,
+          "y_level": 896,
+          "score": 8.317277419233223e-05
+        },
+        {
+          "x_level": 3136,
+          "y_level": 224,
+          "score": 1.0
+        },
+        {
+          "x_level": 3360,
+          "y_level": 672,
+          "score": 0.9175555174737198
+        }
+      ],
+      "TCGA-DD-AADL": [
+        {
+          "x_level": 896,
+          "y_level": 1120,
+          "score": 0.9999999985800763
+        },
+        {
+          "x_level": 3136,
+          "y_level": 448,
+          "score": 0.004553764577211556
+        },
+        {
+          "x_level": 224,
+          "y_level": 1120,
+          "score": 0.9475729161122927
+        },
+        {
+          "x_level": 448,
+          "y_level": 1792,
+          "score": 0.9999742777740749
+        },
+        {
+          "x_level": 3136,
+          "y_level": 672,
+          "score": 0.0007824554930226312
+        },
+        {
+          "x_level": 3808,
+          "y_level": 224,
+          "score": 0.9999969314379465
+        },
+        {
+          "x_level": 3808,
+          "y_level": 448,
+          "score": 0.7517317036021507
+        },
+        {
+          "x_level": 3360,
+          "y_level": 1120,
+          "score": 1.687592122472325e-05
+        },
+        {
+          "x_level": 3584,
+          "y_level": 1792,
+          "score": 0.9761760639298228
+        },
+        {
+          "x_level": 3360,
+          "y_level": 224,
+          "score": 1.0
+        },
+        {
+          "x_level": 896,
+          "y_level": 448,
+          "score": 0.44345029477912506
+        },
+        {
+          "x_level": 448,
+          "y_level": 224,
+          "score": 0.99999999996302
+        },
+        {
+          "x_level": 224,
+          "y_level": 672,
+          "score": 0.005008782576093488
+        },
+        {
+          "x_level": 448,
+          "y_level": 1568,
+          "score": 0.32296559662780294
+        },
+        {
+          "x_level": 448,
+          "y_level": 896,
+          "score": 2.7270520021393674e-05
+        },
+        {
+          "x_level": 3584,
+          "y_level": 224,
+          "score": 1.7274260686607965e-05
+        }
+      ],
+      "TCGA-DD-AAEH": [
+        {
+          "x_level": 896,
+          "y_level": 1344,
+          "score": 0.9999999999161922
+        },
+        {
+          "x_level": 672,
+          "y_level": 1120,
+          "score": 8.664925883590184e-07
+        },
+        {
+          "x_level": 448,
+          "y_level": 672,
+          "score": 2.135112693329922e-05
+        },
+        {
+          "x_level": 0,
+          "y_level": 672,
+          "score": 0.9999999999998834
+        },
+        {
+          "x_level": 448,
+          "y_level": 1344,
+          "score": 0.00022385587609810085
+        },
+        {
+          "x_level": 224,
+          "y_level": 448,
+          "score": 1.654722311030248e-09
+        },
+        {
+          "x_level": 224,
+          "y_level": 896,
+          "score": 0.9999999489750176
+        },
+        {
+          "x_level": 672,
+          "y_level": 1344,
+          "score": 4.897495434721423e-07
+        },
+        {
+          "x_level": 448,
+          "y_level": 1120,
+          "score": 1.0229982769883094e-08
+        },
+        {
+          "x_level": 448,
+          "y_level": 1568,
+          "score": 0.011655501837812565
+        },
+        {
+          "x_level": 2240,
+          "y_level": 224,
+          "score": 1.0
+        },
+        {
+          "x_level": 672,
+          "y_level": 896,
+          "score": 1.5464376009706006e-09
+        },
+        {
+          "x_level": 896,
+          "y_level": 448,
+          "score": 0.953650052094987
+        },
+        {
+          "x_level": 2016,
+          "y_level": 448,
+          "score": 2.8443939732661057e-07
+        },
+        {
+          "x_level": 0,
+          "y_level": 448,
+          "score": 1.0
+        },
+        {
+          "x_level": 224,
+          "y_level": 672,
+          "score": 1.271543235095033e-08
+        }
+      ],
+      "TCGA-MR-A520": [
+        {
+          "x_level": 448,
+          "y_level": 672,
+          "score": 3.594206926732101e-05
+        },
+        {
+          "x_level": 224,
+          "y_level": 0,
+          "score": 1.0
+        },
+        {
+          "x_level": 448,
+          "y_level": 896,
+          "score": 1.0
+        },
+        {
+          "x_level": 224,
+          "y_level": 672,
+          "score": 3.992641594905928e-08
+        },
+        {
+          "x_level": 896,
+          "y_level": 1344,
+          "score": 0.9999989362913294
+        },
+        {
+          "x_level": 672,
+          "y_level": 1120,
+          "score": 2.3271906723086143e-06
+        },
+        {
+          "x_level": 448,
+          "y_level": 1120,
+          "score": 0.007806860766769892
+        },
+        {
+          "x_level": 448,
+          "y_level": 448,
+          "score": 2.448841085260546e-05
+        },
+        {
+          "x_level": 672,
+          "y_level": 224,
+          "score": 1.0
+        },
+        {
+          "x_level": 448,
+          "y_level": 224,
+          "score": 5.1012573651623255e-08
+        },
+        {
+          "x_level": 0,
+          "y_level": 448,
+          "score": 0.9999999933280788
+        },
+        {
+          "x_level": 0,
+          "y_level": 224,
+          "score": 1.0
+        },
+        {
+          "x_level": 224,
+          "y_level": 448,
+          "score": 1.2719600088475791e-06
+        },
+        {
+          "x_level": 224,
+          "y_level": 224,
+          "score": 8.374302990214782e-07
+        },
+        {
+          "x_level": 672,
+          "y_level": 448,
+          "score": 0.9999999944594002
+        },
+        {
+          "x_level": 672,
+          "y_level": 672,
+          "score": 1.0
+        }
+      ],
+      "TCGA-FV-A2QR": [
+        {
+          "x_level": 448,
+          "y_level": 1120,
+          "score": 0.9999999999999518
+        },
+        {
+          "x_level": 1344,
+          "y_level": 1344,
+          "score": 0.0026520117208514637
+        },
+        {
+          "x_level": 1120,
+          "y_level": 1792,
+          "score": 0.0013384881054275615
+        },
+        {
+          "x_level": 224,
+          "y_level": 1344,
+          "score": 1.0
+        },
+        {
+          "x_level": 448,
+          "y_level": 448,
+          "score": 0.969777103573826
+        },
+        {
+          "x_level": 896,
+          "y_level": 1120,
+          "score": 1.0
+        },
+        {
+          "x_level": 1120,
+          "y_level": 896,
+          "score": 0.03748369394598099
+        },
+        {
+          "x_level": 672,
+          "y_level": 896,
+          "score": 0.9962520813230109
+        },
+        {
+          "x_level": 896,
+          "y_level": 448,
+          "score": 0.9997826036503284
+        },
+        {
+          "x_level": 672,
+          "y_level": 224,
+          "score": 0.559470338654573
+        },
+        {
+          "x_level": 1120,
+          "y_level": 1120,
+          "score": 0.9999854874971261
+        },
+        {
+          "x_level": 896,
+          "y_level": 896,
+          "score": 1.0
+        },
+        {
+          "x_level": 896,
+          "y_level": 1568,
+          "score": 1.0
+        },
+        {
+          "x_level": 672,
+          "y_level": 1568,
+          "score": 1.0
+        },
+        {
+          "x_level": 896,
+          "y_level": 224,
+          "score": 0.9999999999251021
+        },
+        {
+          "x_level": 224,
+          "y_level": 672,
+          "score": 0.9999999999999998
+        }
+      ]
+    }
+  },
+  "finetune_summary": {
+    "base_model": "KimiaNet DenseNet121",
+    "task": "TCGA-LIHC GPC3-high-low weakly supervised patch classifier",
+    "n_slides": 10,
+    "n_patches_per_slide": 16,
+    "patch_size": 224,
+    "target_downsample": 16.0,
+    "epochs": 5,
+    "freeze_backbone": true,
+    "label_note": "Patch labels inherited from slide-level bulk RNA-seq GPC3-high/low labels.",
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.7481423109769821,
+        "patch_accuracy": 0.5625
+      },
+      {
+        "epoch": 2,
+        "loss": 0.7066537424921989,
+        "patch_accuracy": 0.59375
+      },
+      {
+        "epoch": 3,
+        "loss": 0.6139161597937346,
+        "patch_accuracy": 0.7
+      },
+      {
+        "epoch": 4,
+        "loss": 0.5676180996000767,
+        "patch_accuracy": 0.7125
+      },
+      {
+        "epoch": 5,
+        "loss": 0.4779958788305521,
+        "patch_accuracy": 0.7875
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "TCGA-FV-A4ZQ",
+      "case_uuid": "65e430e1-0c9a-4045-83a9-653b7cff811d",
+      "svs_file": "TCGA-FV-A4ZQ-01Z-00-DX1.B77F6D70-5490-4EEE-8838-8654B9928918.svs",
+      "svs_size_mb": 222.41,
+      "rna_file": "6452215d-e0ae-482f-8f32-963e7017bec0.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 75999.0,
+      "tpm": 1637.1811,
+      "fpkm": 575.4883,
+      "label": "GPC3-high",
+      "predicted": "GPC3-high",
+      "prob_high": 0.9817435933895445,
+      "correct": true,
+      "thumbnail": "assets/thumb_TCGA-FV-A4ZQ.png",
+      "overlay": "assets/overlay_TCGA-FV-A4ZQ.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 1344,
+          "y_level": 1568,
+          "score": 0.020473898213769822,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 1344,
+          "y_level": 896,
+          "score": 0.03635623997031115,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 1568,
+          "y_level": 672,
+          "score": 0.4384845392655953,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 2016,
+          "y_level": 896,
+          "score": 0.9961820173931175,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 2240,
+          "y_level": 1344,
+          "score": 0.9999999999570857,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 2016,
+          "y_level": 1568,
+          "score": 0.9991761580981271,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 672,
+          "y_level": 448,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 224,
+          "y_level": 1344,
+          "score": 0.46475295429792135,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 2016,
+          "y_level": 1344,
+          "score": 0.14948568063923792,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 1344,
+          "y_level": 1120,
+          "score": 0.9999999579864822,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 896,
+          "y_level": 1792,
+          "score": 0.0014171990104142466,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 896,
+          "y_level": 1344,
+          "score": 0.9692863839044805,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 1120,
+          "y_level": 448,
+          "score": 0.9851158754201585,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 448,
+          "y_level": 1792,
+          "score": 0.9870154266097018,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 1120,
+          "y_level": 2016,
+          "score": 0.9993219642118182,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 672,
+          "y_level": 1792,
+          "score": 0.4780609176095884,
+          "image": "assets/patches/TCGA-FV-A4ZQ_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.0
+    },
+    {
+      "case_id": "TCGA-GJ-A6C0",
+      "case_uuid": "1b326242-4be6-4f05-b5fb-07ed76b49850",
+      "svs_file": "TCGA-GJ-A6C0-01Z-00-DX1.325975E0-8CCF-42D7-8564-8AC5CED629A8.svs",
+      "svs_size_mb": 208.09,
+      "rna_file": "8eb5e0dc-91e9-49bb-bd4d-432774f656fa.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 82461.0,
+      "tpm": 1566.9519,
+      "fpkm": 536.9319,
+      "label": "GPC3-high",
+      "predicted": "GPC3-low",
+      "prob_high": 0.016916003424550758,
+      "correct": false,
+      "thumbnail": "assets/thumb_TCGA-GJ-A6C0.png",
+      "overlay": "assets/overlay_TCGA-GJ-A6C0.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 448,
+          "y_level": 224,
+          "score": 0.9999999999999976,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 448,
+          "y_level": 0,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 224,
+          "y_level": 896,
+          "score": 0.9999999999999922,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 1568,
+          "y_level": 896,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 896,
+          "y_level": 0,
+          "score": 0.9999999593991581,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 1344,
+          "y_level": 448,
+          "score": 0.999999999656892,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 1120,
+          "y_level": 896,
+          "score": 0.9999999999999922,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 1568,
+          "y_level": 448,
+          "score": 0.9999999999999982,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 448,
+          "y_level": 448,
+          "score": 0.9999994892701679,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 448,
+          "y_level": 672,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 1344,
+          "y_level": 1568,
+          "score": 0.9960297373876035,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 1120,
+          "y_level": 1792,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 448,
+          "y_level": 896,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 1344,
+          "y_level": 1344,
+          "score": 0.017783256102132973,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 1120,
+          "y_level": 672,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 672,
+          "y_level": 448,
+          "score": 0.9999999993457966,
+          "image": "assets/patches/TCGA-GJ-A6C0_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.005745981643507
+    },
+    {
+      "case_id": "TCGA-2V-A95S",
+      "case_uuid": "2c041473-eaaa-4b7c-9b2e-b9da3543ad18",
+      "svs_file": "TCGA-2V-A95S-01Z-00-DX1.9DFA6FC7-87A6-4C14-9A39-E3F12B01C4D4.svs",
+      "svs_size_mb": 207.29,
+      "rna_file": "f96109b6-750e-48d4-800f-a90649830f59.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 62702.0,
+      "tpm": 1370.0519,
+      "fpkm": 516.9909,
+      "label": "GPC3-high",
+      "predicted": "GPC3-low",
+      "prob_high": 0.00010723100193641647,
+      "correct": false,
+      "thumbnail": "assets/thumb_TCGA-2V-A95S.png",
+      "overlay": "assets/overlay_TCGA-2V-A95S.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 896,
+          "y_level": 448,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-2V-A95S_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 1792,
+          "y_level": 1568,
+          "score": 0.999999955001996,
+          "image": "assets/patches/TCGA-2V-A95S_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 896,
+          "y_level": 2464,
+          "score": 0.9999999999262454,
+          "image": "assets/patches/TCGA-2V-A95S_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 1120,
+          "y_level": 2240,
+          "score": 0.2790905782797553,
+          "image": "assets/patches/TCGA-2V-A95S_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 1792,
+          "y_level": 1344,
+          "score": 0.9999999999980025,
+          "image": "assets/patches/TCGA-2V-A95S_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 1120,
+          "y_level": 1568,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-2V-A95S_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 1120,
+          "y_level": 2016,
+          "score": 0.9999999993600657,
+          "image": "assets/patches/TCGA-2V-A95S_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 1344,
+          "y_level": 1344,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-2V-A95S_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 896,
+          "y_level": 224,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-2V-A95S_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 2016,
+          "y_level": 1344,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-2V-A95S_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 1120,
+          "y_level": 2464,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-2V-A95S_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 1568,
+          "y_level": 1568,
+          "score": 0.999999999980896,
+          "image": "assets/patches/TCGA-2V-A95S_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 896,
+          "y_level": 2240,
+          "score": 0.9999999999999987,
+          "image": "assets/patches/TCGA-2V-A95S_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 672,
+          "y_level": 672,
+          "score": 0.9999996077630724,
+          "image": "assets/patches/TCGA-2V-A95S_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 1568,
+          "y_level": 1792,
+          "score": 0.9999965624459728,
+          "image": "assets/patches/TCGA-2V-A95S_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 1120,
+          "y_level": 1792,
+          "score": 0.9999999999999485,
+          "image": "assets/patches/TCGA-2V-A95S_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.00370915256076
+    },
+    {
+      "case_id": "TCGA-DD-AADP",
+      "case_uuid": "96d42ecc-1157-453a-9661-9248ddf8f273",
+      "svs_file": "TCGA-DD-AADP-01Z-00-DX1.D15DCDF5-7D22-4ED9-ACE2-A6CB9541C9B6.svs",
+      "svs_size_mb": 244.02,
+      "rna_file": "24b00ac1-73b7-4ac7-9628-4cd367af7c45.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 50586.0,
+      "tpm": 1169.8934,
+      "fpkm": 387.3261,
+      "label": "GPC3-high",
+      "predicted": "GPC3-high",
+      "prob_high": 0.6574224178307329,
+      "correct": true,
+      "thumbnail": "assets/thumb_TCGA-DD-AADP.png",
+      "overlay": "assets/overlay_TCGA-DD-AADP.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 1568,
+          "y_level": 448,
+          "score": 0.9999999979390923,
+          "image": "assets/patches/TCGA-DD-AADP_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 1792,
+          "y_level": 1344,
+          "score": 0.9997624456906844,
+          "image": "assets/patches/TCGA-DD-AADP_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 2464,
+          "y_level": 896,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AADP_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 1344,
+          "y_level": 672,
+          "score": 0.9999999998643541,
+          "image": "assets/patches/TCGA-DD-AADP_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 672,
+          "y_level": 896,
+          "score": 0.9999999999998146,
+          "image": "assets/patches/TCGA-DD-AADP_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 896,
+          "y_level": 672,
+          "score": 0.00026597506094699956,
+          "image": "assets/patches/TCGA-DD-AADP_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 1344,
+          "y_level": 1568,
+          "score": 0.7899650323489499,
+          "image": "assets/patches/TCGA-DD-AADP_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 896,
+          "y_level": 1120,
+          "score": 4.46413664806555e-08,
+          "image": "assets/patches/TCGA-DD-AADP_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 2016,
+          "y_level": 1344,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AADP_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 1792,
+          "y_level": 448,
+          "score": 0.8114169677875238,
+          "image": "assets/patches/TCGA-DD-AADP_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 1344,
+          "y_level": 224,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AADP_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 2240,
+          "y_level": 672,
+          "score": 0.00011205503367196816,
+          "image": "assets/patches/TCGA-DD-AADP_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 672,
+          "y_level": 1344,
+          "score": 0.9878110740283423,
+          "image": "assets/patches/TCGA-DD-AADP_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 896,
+          "y_level": 448,
+          "score": 0.9999999982711885,
+          "image": "assets/patches/TCGA-DD-AADP_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 448,
+          "y_level": 1568,
+          "score": 0.9999999976965881,
+          "image": "assets/patches/TCGA-DD-AADP_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 896,
+          "y_level": 1792,
+          "score": 0.99999999999747,
+          "image": "assets/patches/TCGA-DD-AADP_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.003181081640857
+    },
+    {
+      "case_id": "TCGA-FV-A495",
+      "case_uuid": "bd48fa5e-0152-46f0-a4fa-8cf723ff2dcd",
+      "svs_file": "TCGA-FV-A495-01Z-00-DX1.DB7B5B88-DEAC-4422-A351-9A33FB64F66D.svs",
+      "svs_size_mb": 147.85,
+      "rna_file": "d3a93bb2-1aeb-4deb-8224-d9a1dbda390b.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 30620.0,
+      "tpm": 643.4926,
+      "fpkm": 259.7731,
+      "label": "GPC3-high",
+      "predicted": "GPC3-high",
+      "prob_high": 0.5466758831812738,
+      "correct": true,
+      "thumbnail": "assets/thumb_TCGA-FV-A495.png",
+      "overlay": "assets/overlay_TCGA-FV-A495.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 448,
+          "y_level": 224,
+          "score": 0.9999998244849743,
+          "image": "assets/patches/TCGA-FV-A495_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 1792,
+          "y_level": 224,
+          "score": 0.9999999683723207,
+          "image": "assets/patches/TCGA-FV-A495_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 2240,
+          "y_level": 224,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-FV-A495_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 1792,
+          "y_level": 672,
+          "score": 0.9956514035620911,
+          "image": "assets/patches/TCGA-FV-A495_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 2464,
+          "y_level": 448,
+          "score": 0.9902800764360525,
+          "image": "assets/patches/TCGA-FV-A495_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 2240,
+          "y_level": 672,
+          "score": 0.9999985040017232,
+          "image": "assets/patches/TCGA-FV-A495_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 1568,
+          "y_level": 672,
+          "score": 0.13123021610997024,
+          "image": "assets/patches/TCGA-FV-A495_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 2464,
+          "y_level": 1120,
+          "score": 0.9971612490283176,
+          "image": "assets/patches/TCGA-FV-A495_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 1792,
+          "y_level": 896,
+          "score": 0.9999999999999996,
+          "image": "assets/patches/TCGA-FV-A495_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 1568,
+          "y_level": 896,
+          "score": 0.9999989768261923,
+          "image": "assets/patches/TCGA-FV-A495_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 2912,
+          "y_level": 1120,
+          "score": 0.9999999993931208,
+          "image": "assets/patches/TCGA-FV-A495_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 896,
+          "y_level": 0,
+          "score": 0.9999999999999998,
+          "image": "assets/patches/TCGA-FV-A495_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 1344,
+          "y_level": 448,
+          "score": 0.999931092582585,
+          "image": "assets/patches/TCGA-FV-A495_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 1344,
+          "y_level": 224,
+          "score": 0.2401064331465421,
+          "image": "assets/patches/TCGA-FV-A495_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 2464,
+          "y_level": 896,
+          "score": 0.9957774730244793,
+          "image": "assets/patches/TCGA-FV-A495_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 2240,
+          "y_level": 896,
+          "score": 0.15381487838506383,
+          "image": "assets/patches/TCGA-FV-A495_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.00410694560216
+    },
+    {
+      "case_id": "TCGA-DD-AAEA",
+      "case_uuid": "ad9657aa-34e9-48b1-ba63-916fe7bd14bb",
+      "svs_file": "TCGA-DD-AAEA-01Z-00-DX1.FEE3F0DC-297E-405A-913F-899ADFC5B899.svs",
+      "svs_size_mb": 252.76,
+      "rna_file": "c4a1b18b-b240-4a20-b1b0-f0b77542373a.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 15419.0,
+      "tpm": 524.8024,
+      "fpkm": 243.4941,
+      "label": "GPC3-low",
+      "predicted": "GPC3-low",
+      "prob_high": 0.08915766795113086,
+      "correct": true,
+      "thumbnail": "assets/thumb_TCGA-DD-AAEA.png",
+      "overlay": "assets/overlay_TCGA-DD-AAEA.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 224,
+          "y_level": 1344,
+          "score": 0.0002253070156721346,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 448,
+          "y_level": 1568,
+          "score": 1.8843127107055986e-05,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 448,
+          "y_level": 672,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 224,
+          "y_level": 1792,
+          "score": 0.0003131254068173069,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 3136,
+          "y_level": 448,
+          "score": 0.0005903882230868388,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 448,
+          "y_level": 1120,
+          "score": 0.012826778052310217,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 672,
+          "y_level": 2016,
+          "score": 0.00027650634264784904,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 672,
+          "y_level": 672,
+          "score": 0.9990627725074108,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 672,
+          "y_level": 2240,
+          "score": 0.9999999244693286,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 224,
+          "y_level": 2016,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 3808,
+          "y_level": 1568,
+          "score": 0.9962915431353365,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 3360,
+          "y_level": 448,
+          "score": 3.207352179680644e-05,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 672,
+          "y_level": 1568,
+          "score": 0.9846813856271124,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 448,
+          "y_level": 896,
+          "score": 8.317277419233223e-05,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 3136,
+          "y_level": 224,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 3360,
+          "y_level": 672,
+          "score": 0.9175555174737198,
+          "image": "assets/patches/TCGA-DD-AAEA_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.00158001541248
+    },
+    {
+      "case_id": "TCGA-DD-AADL",
+      "case_uuid": "a7f7e313-4636-4c54-b2b7-f5928a8368e4",
+      "svs_file": "TCGA-DD-AADL-01Z-00-DX1.D688D1A6-418A-41A4-83A8-FDA0CAC26F7E.svs",
+      "svs_size_mb": 245.14,
+      "rna_file": "ad4c870b-968c-4cd7-8270-cf2cd0ef94ee.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 24682.0,
+      "tpm": 424.203,
+      "fpkm": 161.5019,
+      "label": "GPC3-low",
+      "predicted": "GPC3-low",
+      "prob_high": 0.019420867940406688,
+      "correct": true,
+      "thumbnail": "assets/thumb_TCGA-DD-AADL.png",
+      "overlay": "assets/overlay_TCGA-DD-AADL.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 896,
+          "y_level": 1120,
+          "score": 0.9999999985800763,
+          "image": "assets/patches/TCGA-DD-AADL_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 3136,
+          "y_level": 448,
+          "score": 0.004553764577211556,
+          "image": "assets/patches/TCGA-DD-AADL_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 224,
+          "y_level": 1120,
+          "score": 0.9475729161122927,
+          "image": "assets/patches/TCGA-DD-AADL_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 448,
+          "y_level": 1792,
+          "score": 0.9999742777740749,
+          "image": "assets/patches/TCGA-DD-AADL_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 3136,
+          "y_level": 672,
+          "score": 0.0007824554930226312,
+          "image": "assets/patches/TCGA-DD-AADL_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 3808,
+          "y_level": 224,
+          "score": 0.9999969314379465,
+          "image": "assets/patches/TCGA-DD-AADL_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 3808,
+          "y_level": 448,
+          "score": 0.7517317036021507,
+          "image": "assets/patches/TCGA-DD-AADL_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 3360,
+          "y_level": 1120,
+          "score": 1.687592122472325e-05,
+          "image": "assets/patches/TCGA-DD-AADL_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 3584,
+          "y_level": 1792,
+          "score": 0.9761760639298228,
+          "image": "assets/patches/TCGA-DD-AADL_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 3360,
+          "y_level": 224,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AADL_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 896,
+          "y_level": 448,
+          "score": 0.44345029477912506,
+          "image": "assets/patches/TCGA-DD-AADL_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 448,
+          "y_level": 224,
+          "score": 0.99999999996302,
+          "image": "assets/patches/TCGA-DD-AADL_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 224,
+          "y_level": 672,
+          "score": 0.005008782576093488,
+          "image": "assets/patches/TCGA-DD-AADL_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 448,
+          "y_level": 1568,
+          "score": 0.32296559662780294,
+          "image": "assets/patches/TCGA-DD-AADL_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 448,
+          "y_level": 896,
+          "score": 2.7270520021393674e-05,
+          "image": "assets/patches/TCGA-DD-AADL_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 3584,
+          "y_level": 224,
+          "score": 1.7274260686607965e-05,
+          "image": "assets/patches/TCGA-DD-AADL_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.001075731497416
+    },
+    {
+      "case_id": "TCGA-DD-AAEH",
+      "case_uuid": "fbb0e4bc-5398-4a7e-963c-86ea1108a2de",
+      "svs_file": "TCGA-DD-AAEH-01Z-00-DX1.588C7665-65A3-43CF-B6AF-C78134667F81.svs",
+      "svs_size_mb": 195.9,
+      "rna_file": "6c8ba378-3d51-46a8-ac10-41652da21459.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 5280.0,
+      "tpm": 110.9555,
+      "fpkm": 45.3265,
+      "label": "GPC3-low",
+      "predicted": "GPC3-low",
+      "prob_high": 0.3063238973180196,
+      "correct": true,
+      "thumbnail": "assets/thumb_TCGA-DD-AAEH.png",
+      "overlay": "assets/overlay_TCGA-DD-AAEH.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 896,
+          "y_level": 1344,
+          "score": 0.9999999999161922,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 672,
+          "y_level": 1120,
+          "score": 8.664925883590184e-07,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 448,
+          "y_level": 672,
+          "score": 2.135112693329922e-05,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 0,
+          "y_level": 672,
+          "score": 0.9999999999998834,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 448,
+          "y_level": 1344,
+          "score": 0.00022385587609810085,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 224,
+          "y_level": 448,
+          "score": 1.654722311030248e-09,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 224,
+          "y_level": 896,
+          "score": 0.9999999489750176,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 672,
+          "y_level": 1344,
+          "score": 4.897495434721423e-07,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 448,
+          "y_level": 1120,
+          "score": 1.0229982769883094e-08,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 448,
+          "y_level": 1568,
+          "score": 0.011655501837812565,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 2240,
+          "y_level": 224,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 672,
+          "y_level": 896,
+          "score": 1.5464376009706006e-09,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 896,
+          "y_level": 448,
+          "score": 0.953650052094987,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 2016,
+          "y_level": 448,
+          "score": 2.8443939732661057e-07,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 0,
+          "y_level": 448,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 224,
+          "y_level": 672,
+          "score": 1.271543235095033e-08,
+          "image": "assets/patches/TCGA-DD-AAEH_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.001597444089455
+    },
+    {
+      "case_id": "TCGA-MR-A520",
+      "case_uuid": "25e893ad-a0fd-45ae-9aa9-9bcd7c2ec8e5",
+      "svs_file": "TCGA-MR-A520-01Z-00-DX1.2F323BAC-56C9-4A0C-9C1B-2B4F776056B4.svs",
+      "svs_size_mb": 79.77,
+      "rna_file": "cfa0d88b-5da4-41be-b3df-7b567a6fef9c.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 3383.0,
+      "tpm": 60.5668,
+      "fpkm": 23.9794,
+      "label": "GPC3-low",
+      "predicted": "GPC3-low",
+      "prob_high": 0.003869607042382471,
+      "correct": true,
+      "thumbnail": "assets/thumb_TCGA-MR-A520.png",
+      "overlay": "assets/overlay_TCGA-MR-A520.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 448,
+          "y_level": 672,
+          "score": 3.594206926732101e-05,
+          "image": "assets/patches/TCGA-MR-A520_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 224,
+          "y_level": 0,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-MR-A520_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 448,
+          "y_level": 896,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-MR-A520_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 224,
+          "y_level": 672,
+          "score": 3.992641594905928e-08,
+          "image": "assets/patches/TCGA-MR-A520_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 896,
+          "y_level": 1344,
+          "score": 0.9999989362913294,
+          "image": "assets/patches/TCGA-MR-A520_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 672,
+          "y_level": 1120,
+          "score": 2.3271906723086143e-06,
+          "image": "assets/patches/TCGA-MR-A520_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 448,
+          "y_level": 1120,
+          "score": 0.007806860766769892,
+          "image": "assets/patches/TCGA-MR-A520_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 448,
+          "y_level": 448,
+          "score": 2.448841085260546e-05,
+          "image": "assets/patches/TCGA-MR-A520_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 672,
+          "y_level": 224,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-MR-A520_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 448,
+          "y_level": 224,
+          "score": 5.1012573651623255e-08,
+          "image": "assets/patches/TCGA-MR-A520_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 0,
+          "y_level": 448,
+          "score": 0.9999999933280788,
+          "image": "assets/patches/TCGA-MR-A520_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 0,
+          "y_level": 224,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-MR-A520_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 224,
+          "y_level": 448,
+          "score": 1.2719600088475791e-06,
+          "image": "assets/patches/TCGA-MR-A520_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 224,
+          "y_level": 224,
+          "score": 8.374302990214782e-07,
+          "image": "assets/patches/TCGA-MR-A520_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 672,
+          "y_level": 448,
+          "score": 0.9999999944594002,
+          "image": "assets/patches/TCGA-MR-A520_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 672,
+          "y_level": 672,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-MR-A520_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.004302397049784
+    },
+    {
+      "case_id": "TCGA-FV-A2QR",
+      "case_uuid": "d3a03f7a-3482-4548-957e-05c692b20101",
+      "svs_file": "TCGA-FV-A2QR-01Z-00-DX1.2A2C52AC-8A5F-4E8E-95FE-C653D424FC21.svs",
+      "svs_size_mb": 113.4,
+      "rna_file": "cfa3467d-9796-4c34-b2ca-9cda7a5d20dc.rna_seq.augmented_star_gene_counts.tsv",
+      "gene_id": "ENSG00000147257.15",
+      "gene_name": "GPC3",
+      "unstranded_count": 625.0,
+      "tpm": 12.0421,
+      "fpkm": 4.4005,
+      "label": "GPC3-low",
+      "predicted": "GPC3-high",
+      "prob_high": 0.9723357916836843,
+      "correct": false,
+      "thumbnail": "assets/thumb_TCGA-FV-A2QR.png",
+      "overlay": "assets/overlay_TCGA-FV-A2QR.png",
+      "patches": [
+        {
+          "index": 1,
+          "x_level": 448,
+          "y_level": 1120,
+          "score": 0.9999999999999518,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_01.png"
+        },
+        {
+          "index": 2,
+          "x_level": 1344,
+          "y_level": 1344,
+          "score": 0.0026520117208514637,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_02.png"
+        },
+        {
+          "index": 3,
+          "x_level": 1120,
+          "y_level": 1792,
+          "score": 0.0013384881054275615,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_03.png"
+        },
+        {
+          "index": 4,
+          "x_level": 224,
+          "y_level": 1344,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_04.png"
+        },
+        {
+          "index": 5,
+          "x_level": 448,
+          "y_level": 448,
+          "score": 0.969777103573826,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_05.png"
+        },
+        {
+          "index": 6,
+          "x_level": 896,
+          "y_level": 1120,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_06.png"
+        },
+        {
+          "index": 7,
+          "x_level": 1120,
+          "y_level": 896,
+          "score": 0.03748369394598099,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_07.png"
+        },
+        {
+          "index": 8,
+          "x_level": 672,
+          "y_level": 896,
+          "score": 0.9962520813230109,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_08.png"
+        },
+        {
+          "index": 9,
+          "x_level": 896,
+          "y_level": 448,
+          "score": 0.9997826036503284,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_09.png"
+        },
+        {
+          "index": 10,
+          "x_level": 672,
+          "y_level": 224,
+          "score": 0.559470338654573,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_10.png"
+        },
+        {
+          "index": 11,
+          "x_level": 1120,
+          "y_level": 1120,
+          "score": 0.9999854874971261,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_11.png"
+        },
+        {
+          "index": 12,
+          "x_level": 896,
+          "y_level": 896,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_12.png"
+        },
+        {
+          "index": 13,
+          "x_level": 896,
+          "y_level": 1568,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_13.png"
+        },
+        {
+          "index": 14,
+          "x_level": 672,
+          "y_level": 1568,
+          "score": 1.0,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_14.png"
+        },
+        {
+          "index": 15,
+          "x_level": 896,
+          "y_level": 224,
+          "score": 0.9999999999251021,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_15.png"
+        },
+        {
+          "index": 16,
+          "x_level": 224,
+          "y_level": 672,
+          "score": 0.9999999999999998,
+          "image": "assets/patches/TCGA-FV-A2QR_patch_16.png"
+        }
+      ],
+      "level": 2,
+      "level_downsample": 16.003307533186838
+    }
+  ]
+}
